@@ -24,3 +24,4 @@ Thumbs.db
 # Generated files
 knowledge_base/vector_store.json
 chromadbStorage/
+chat_history
