@@ -86,9 +86,9 @@ TOOLS=[
         "type":"function",
         "function":{
             "name":"search_knowledge_base",
-            "description":"Searches the CareeQuant company knowledge base: leave, medicalm HR, hiring, tech, incident"
-                          "reports and travel expense policies. Use it for any question about company policies or documents."
-                          "returns the most relevant passages with their source.",
+            "description":"Searches the Zorvex Technologies company knowledge base: leave, medical, HR, hiring, tech, incident "
+                          "reports and travel expense policies. Use it for any question about company policies or documents. "
+                          "Returns the most relevant passages with their source.",
             "parameters":{
                 "type":"object",
                 "properties":{
@@ -120,7 +120,7 @@ def run_tool(tool_call):
         fn = FUNCTION_NAME_TO_FUNCTION_MAP[func_name]
         result = fn(**func_args)
     except Exception as e:
-        result=f"Erro while running {func_name} : {e}"
+        result=f"Error while running {func_name} : {e}"
 
     log(f"   ⤷ {result}")
     return result
