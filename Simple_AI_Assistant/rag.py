@@ -4,16 +4,22 @@ import json
 from openai import OpenAI
 from dotenv import load_dotenv
 
-load_dotenv() #by default looks for .env file
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(os.path.join(BASE_DIR, ".env")) #by default looks for .env file
 
 client = OpenAI(
-    base_url=os.getenv("BASE_URL"),
-    api_key=os.getenv("API_KEY")
+    base_url=os.getenv("BASE_URL", "http://127.0.0.1:11434/v1"),
+    api_key=os.getenv("API_KEY", "dummy")
 )
 
-EMBED_MODEL = os.getenv("EMBED_MODEL")
-KB_FOLDER = os.getenv("KB_FOLDER")
-VECTOR_STORE_FILE = os.getenv("VECTOR_STORE_FILE")
+EMBED_MODEL = os.getenv("EMBED_MODEL", "nomic-embed-text")
+KB_FOLDER = os.getenv("KB_FOLDER", "knowledge_base")
+if not os.path.isabs(KB_FOLDER):
+    KB_FOLDER = os.path.join(BASE_DIR, KB_FOLDER)
+
+VECTOR_STORE_FILE = os.getenv("VECTOR_STORE_FILE", "knowledge_base/vector_store.json")
+if not os.path.isabs(VECTOR_STORE_FILE):
+    VECTOR_STORE_FILE = os.path.join(BASE_DIR, VECTOR_STORE_FILE)
 
 
 #Get the embedding of a text from Embedding model
@@ -90,10 +96,10 @@ def create_chunks():
     
 
 #testing method
-def test(user_query, chunks, top_k=3):
+def test(user_query, top_k=3):
     print(f"\nUser Query: {user_query}\n")
 
-    results = search(user_query, chunks, top_k)
+    results = search(user_query, top_k)
 
     for r in results:
         print(f" {r['score']:.2f} - {r['source']} - {r['size']} characters)")
